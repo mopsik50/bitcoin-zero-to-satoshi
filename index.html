@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="ביטקוין מאפס לסאטושי — קורס ביטקוין מעשי בעברית עם מסלול לישראלים." />
+    <meta name="color-scheme" content="dark" />
+    <title>ביטקוין מאפס לסאטושי</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">דלגו לתוכן</a>
+    <header class="site-header">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">₿</span>
+        <div>
+          <strong>ביטקוין מאפס לסאטושי</strong>
+          <small>לומדים להבין. מתרגלים להשתמש.</small>
+        </div>
+      </div>
+      <button id="reset-profile" class="ghost-button" type="button">איפוס מסלול</button>
+    </header>
+
+    <main id="main">
+      <section class="hero" aria-labelledby="hero-title">
+        <div>
+          <p class="eyebrow">גרסת Recovery 0.2</p>
+          <h1 id="hero-title">קורס ביטקוין מעשי, ברור ורלוונטי לישראל</h1>
+          <p class="hero-copy">מסלול מסודר מהבנת הפרוטוקול ועד רכישה, שמירה, מס, נתיב כספים ומימוש בישראל.</p>
+          <div class="hero-actions">
+            <button id="start-profile" class="primary-button" type="button">התאימו לי מסלול</button>
+            <a class="secondary-button" href="#lessons">לצפייה בשיעורים</a>
+          </div>
+        </div>
+        <aside class="status-card" aria-label="מצב הפרויקט">
+          <span>בסיס קוד מגובה</span>
+          <strong id="lesson-count">0 שיעורים</strong>
+          <small>תוכן ישראלי מסומן כטיוטה עד אימות משפטי ומקצועי</small>
+        </aside>
+      </section>
+
+      <section id="profile-result" class="profile-result" hidden aria-live="polite"></section>
+
+      <section class="toolbar" aria-label="סינון שיעורים">
+        <label>
+          <span>חיפוש</span>
+          <input id="search" type="search" placeholder="לדוגמה: ארנק, מס, DCA" autocomplete="off" />
+        </label>
+        <label>
+          <span>מסלול</span>
+          <select id="track-filter">
+            <option value="all">הכול</option>
+            <option value="core">יסודות ביטקוין</option>
+            <option value="israel">ביטקוין בישראל</option>
+          </select>
+        </label>
+        <label>
+          <span>סטטוס</span>
+          <select id="status-filter">
+            <option value="all">הכול</option>
+            <option value="published">מוכן</option>
+            <option value="draft">טיוטה</option>
+          </select>
+        </label>
+      </section>
+
+      <section id="lessons" aria-labelledby="lessons-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">מסלול הלימוד</p>
+            <h2 id="lessons-title">שיעורים</h2>
+          </div>
+          <div class="progress-wrap" aria-label="התקדמות בקורס">
+            <span id="progress-label">0% הושלמו</span>
+            <progress id="progress" max="100" value="0">0%</progress>
+          </div>
+        </div>
+        <div id="lesson-grid" class="lesson-grid"></div>
+        <p id="empty-state" class="empty-state" hidden>לא נמצאו שיעורים מתאימים.</p>
+      </section>
+    </main>
+
+    <dialog id="profile-dialog" aria-labelledby="profile-title">
+      <form id="profile-form" method="dialog">
+        <div class="dialog-heading">
+          <div>
+            <p class="eyebrow">שאלון פתיחה</p>
+            <h2 id="profile-title">איזה סוג משתמש ביטקוין אתה?</h2>
+          </div>
+          <button id="close-profile" class="icon-button" type="button" aria-label="סגירה">×</button>
+        </div>
+
+        <fieldset>
+          <legend>מה מתאר אותך הכי טוב?</legend>
+          <label><input type="radio" name="persona" value="beginner" required /> עדיין לא קניתי ביטקוין</label>
+          <label><input type="radio" name="persona" value="dca" /> אני קונה סכום קבוע מדי חודש</label>
+          <label><input type="radio" name="persona" value="holder" /> אני מחזיק לטווח ארוך ורוצה לשמור נכון</label>
+          <label><input type="radio" name="persona" value="active" /> אני סוחר או משתמש בכמה פלטפורמות</label>
+          <label><input type="radio" name="persona" value="complex" /> יש לי היסטוריה מורכבת ואני מתכנן מימוש</label>
+        </fieldset>
+
+        <label class="checkbox-row">
+          <input type="checkbox" name="bankReturn" /> אני מתכנן להחזיר בעתיד כסף לחשבון בנק ישראלי
+        </label>
+
+        <div class="dialog-actions">
+          <button class="primary-button" value="default" type="submit">הציגו לי מסלול</button>
+          <button class="ghost-button" value="cancel" type="button" id="cancel-profile">לא עכשיו</button>
+        </div>
+      </form>
+    </dialog>
+
+    <footer>
+      <p>מידע לימודי בלבד. אינו ייעוץ השקעות, מס או משפטי. מידע משתנה נבדק לפי תאריך ומקור.</p>
+    </footer>
+
+    <script type="module" src="./src/app.js"></script>
+  </body>
+</html>

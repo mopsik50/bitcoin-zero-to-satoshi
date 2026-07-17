@@ -1,0 +1,16 @@
+{
+  "name": "bitcoin-zero-to-satoshi",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "description": "קורס ביטקוין מעשי בעברית, עם מסלול ייעודי למשתמש הישראלי.",
+  "scripts": {
+    "dev": "node scripts/serve.mjs",
+    "test": "node scripts/validate.mjs",
+    "security:scan": "node scripts/scan-sensitive.mjs",
+    "check": "npm run test && npm run security:scan"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
